@@ -45,6 +45,10 @@ public sealed record ColumnConfiguration : IEntityTypeConfiguration<ColumnEFCore
             .HasConversion(new GuidTypeConverter())
             .Metadata.SetValueComparer(new GuidValueComparer());
 
-        _ = builder.HasOne(x => x.TypeNavigation).WithMany().HasForeignKey(x => x.TypeId);
+        _ = builder
+            .HasOne(x => x.TypeNavigation)
+            .WithMany()
+            .HasForeignKey(x => x.TypeId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }
