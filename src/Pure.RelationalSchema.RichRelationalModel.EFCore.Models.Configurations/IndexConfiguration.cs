@@ -30,6 +30,9 @@ public sealed record IndexConfiguration : IEntityTypeConfiguration<IndexEFCoreMo
             .HasConversion(new GuidTypeConverter())
             .Metadata.SetValueComparer(new GuidValueComparer());
 
-        _ = builder.HasMany(x => x.ColumnsNavigation).WithMany();
+        _ = builder
+            .HasMany(x => x.ColumnsNavigation)
+            .WithOne()
+            .HasForeignKey(x => x.IndexId);
     }
 }

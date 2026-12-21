@@ -32,11 +32,23 @@ public sealed record ColumnConfiguration : IEntityTypeConfiguration<ColumnEFCore
             .Metadata.SetValueComparer(new GuidValueComparer());
 
         builder
+            .Property(x => x.Position)
+            .IsRequired()
+            .HasConversion(new IntTypeConverter())
+            .Metadata.SetValueComparer(new NumberValueComparer<int>());
+
+        _ = builder.HasIndex(x => new { x.TableId, x.Position }).IsUnique();
+
+        builder
             .Property(x => x.TypeId)
             .IsRequired()
             .HasConversion(new GuidTypeConverter())
             .Metadata.SetValueComparer(new GuidValueComparer());
 
-        _ = builder.HasOne(x => x.TypeNavigation).WithMany().HasForeignKey(x => x.TypeId);
+        _ = builder
+            .HasOne(x => x.TypeNavigation)
+            .WithMany()
+            .HasForeignKey(x => x.TypeId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }
