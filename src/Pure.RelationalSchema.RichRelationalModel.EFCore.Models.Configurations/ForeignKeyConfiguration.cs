@@ -47,8 +47,9 @@ public sealed record ForeignKeyConfiguration
             .WithMany()
             .HasForeignKey(x => x.ReferencedTableId);
 
-        _ = builder.HasMany(x => x.ReferencingColumnsNavigation).WithMany();
-
-        _ = builder.HasMany(x => x.ReferencedColumnsNavigation).WithMany();
+        _ = builder
+            .HasMany(x => x.ColumnsNavigation)
+            .WithOne()
+            .HasForeignKey(x => x.ForeignKeyId);
     }
 }
